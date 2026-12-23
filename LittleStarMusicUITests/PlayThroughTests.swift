@@ -89,6 +89,19 @@ final class PlayThroughTests: XCTestCase {
         XCTAssertTrue(driver.app.staticTexts[title].waitForNonExistence(timeout: 5))
     }
 
+    func testTheChosenLanguageIsKeptAfterARestart() {
+        for (choice, words) in [("English", "Free play"), ("正體中文", "自由彈")] {
+            var driver = AppDriver([], language: nil)
+            XCTAssertTrue(driver.element("grown-ups").waitForExistence(timeout: 8))
+            driver.element("grown-ups").press(forDuration: 1.4)
+            driver.tap(choice)
+            driver.tap("done")
+            driver.app.terminate()
+            driver = AppDriver(["-open", "shelf"], language: nil)
+            XCTAssertTrue(driver.app.staticTexts[words].waitForExistence(timeout: 8), choice)
+        }
+    }
+
     func testEnglishFits() {
         let driver = AppDriver(["-open", "shelf"], language: "en")
         XCTAssertTrue(driver.app.staticTexts["Free play"].waitForExistence(timeout: 8))
@@ -97,5 +110,10 @@ final class PlayThroughTests: XCTestCase {
         driver.element("grown-ups").press(forDuration: 1.4)
         XCTAssertTrue(driver.element("done").waitForExistence(timeout: 5))
         snap("landscape-grown-ups-en")
+        driver.tap("正體中文")
+        snap("landscape-grown-ups-switched")
+        driver.tap("done")
+        driver.tap("open-guitar")
+        XCTAssertTrue(driver.app.staticTexts["自由彈"].waitForExistence(timeout: 5))
     }
 }

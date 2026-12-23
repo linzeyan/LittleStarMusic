@@ -14,6 +14,9 @@ final class AppModel: ObservableObject {
     @Published var naming: NoteNaming {
         didSet { UserDefaults.standard.set(naming.rawValue, forKey: "naming") }
     }
+    @Published var language = Language.current {
+        didSet { language.choose() }
+    }
     let sound = SoundEngine()
     let library = SongLibrary()
     private var voices: [Instrument: Voice] = [.keyboard: .piano, .guitar: .classicalGuitar]

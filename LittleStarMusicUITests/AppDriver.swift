@@ -6,9 +6,9 @@ struct AppDriver {
 
     init(_ arguments: String...) { self.init(arguments, language: "zh-Hant") }
 
-    init(_ arguments: [String], language: String) {
+    init(_ arguments: [String], language: String?) {
         XCUIDevice.shared.orientation = .landscapeLeft
-        app.launchArguments = ["-AppleLanguages", "(\(language))"] + arguments
+        app.launchArguments = (language.map { ["-AppleLanguages", "(\($0))"] } ?? []) + arguments
         app.launch()
     }
 

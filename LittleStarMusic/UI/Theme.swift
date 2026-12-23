@@ -92,7 +92,7 @@ struct PressStyle: ButtonStyle {
 
 struct RoundButton: View {
     let symbol: String
-    let label: LocalizedStringKey
+    let label: String
     var fill = Color.ivory
     var nudge: CGFloat = 0
     let action: () -> Void

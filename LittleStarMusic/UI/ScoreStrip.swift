@@ -5,6 +5,7 @@ struct ScoreStrip: View {
     let current: Int
     let naming: NoteNaming
     let showsChords: Bool
+    var tintsByChord = false
     var bead: CGFloat = 64
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -48,6 +49,12 @@ struct ScoreStrip: View {
         .accessibilityIdentifier("score")
     }
 
+    func color(ofNote index: Int) -> UIColor {
+        let note = song.notes[index]
+        let degree = tintsByChord ? song.chordToStrum(at: note.start)?.root : note.midi.map(Pitch.degreeBelow)
+        return degree.map(Palette.note) ?? Palette.ivory
+    }
+
     private var chordHeight: CGFloat { showsChords ? bead * 0.62 : 0 }
 
     private func note(_ index: Int, width: CGFloat) -> some View {
@@ -62,14 +69,16 @@ struct ScoreStrip: View {
             ZStack(alignment: .leading) {
                 if let midi = note.midi {
                     if note.beats > 1 {
-                        Capsule().fill(Color.note(Pitch.degreeBelow(midi)).opacity(0.5))
+                        Capsule().fill(Color(color(ofNote: index)).opacity(0.5))
                             .frame(width: width - 10, height: bead * 0.24)
                             .offset(x: 4)
                     }
-                    beadView(midi, beats: note.beats, isCurrent: index == current)
+                    beadView(midi, beats: note.beats, color: Color(color(ofNote: index)), isCurrent: index == current)
                 } else {
-                    Circle().fill(Color.ivory.opacity(0.3)).frame(width: bead * 0.24, height: bead * 0.24)
-                        .frame(width: bead * 0.86)
+                    Circle().fill(Color(color(ofNote: index)).opacity(tintsByChord ? 1 : 0.3)).frame(
+                        width: bead * 0.24, height: bead * 0.24
+                    )
+                    .frame(width: bead * 0.86)
                 }
             }
             .frame(height: bead * 1.3)
@@ -79,12 +88,12 @@ struct ScoreStrip: View {
         .opacity(index < current ? 0.38 : 1)
     }
 
-    private func beadView(_ midi: Midi, beats: Double, isCurrent: Bool) -> some View {
+    private func beadView(_ midi: Midi, beats: Double, color: Color, isCurrent: Bool) -> some View {
         let size = bead * (beats < 1 ? 0.66 : 0.8)
         let octave = Pitch.octave(of: midi)
         return ZStack {
             if isCurrent { Star().fill(Color.star).frame(width: bead * 1.3, height: bead * 1.3) }
-            Circle().fill(Color.note(Pitch.degreeBelow(midi))).frame(width: size, height: size)
+            Circle().fill(color).frame(width: size, height: size)
             Text(naming.name(of: midi))
                 .font(.round(size * (naming == .solfege ? 0.38 : 0.56)))
                 .foregroundColor(.ink)

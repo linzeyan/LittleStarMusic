@@ -70,8 +70,8 @@ struct HoldButton: View {
             .contentShape(Circle())
             .onLongPressGesture(minimumDuration: 1, maximumDistance: 40, perform: action) { isHolding = $0 }
             .accessibilityElement()
-            .accessibilityLabel(Text("大人專區"))
-            .accessibilityHint(Text("長按一秒打開"))
+            .accessibilityLabel(Text(tr("大人專區")))
+            .accessibilityHint(Text(tr("長按一秒打開")))
             .accessibilityAddTraits(.isButton)
             .accessibilityAction { action() }
             .accessibilityIdentifier("grown-ups")
@@ -154,7 +154,7 @@ struct ShelfView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(spacing: 16) {
-                RoundButton(symbol: "chevron.left", label: "返回", nudge: -2) { app.back() }
+                RoundButton(symbol: "chevron.left", label: tr("返回"), nudge: -2) { app.back() }
                     .accessibilityIdentifier("back")
                 InstrumentIcon(instrument: app.instrument).frame(width: 60, height: 60)
                 Spacer()
@@ -163,7 +163,7 @@ struct ShelfView: View {
             .padding(.vertical, 14)
             ScrollView {
                 LazyVGrid(columns: [GridItem(.adaptive(minimum: 172, maximum: 230), spacing: 18)], spacing: 18) {
-                    card(title: String(localized: "自由彈"), id: "free") {
+                    card(title: tr("自由彈"), id: "free") {
                         app.open(nil)
                     } picture: {
                         FreePlayPicture()

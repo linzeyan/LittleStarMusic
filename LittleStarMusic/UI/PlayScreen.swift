@@ -12,7 +12,7 @@ struct PlayScreen: View {
                 if let song = play.song, let guide = play.guide {
                     ScoreStrip(
                         song: song, current: guide.noteIndex, naming: app.naming,
-                        showsChords: play.instrument == .guitar,
+                        showsChords: play.instrument == .guitar, tintsByChord: play.instrument == .guitar,
                         bead: min(88, max(64, proxy.size.height * 0.085))
                     )
                     .padding(.top, 10)
@@ -35,7 +35,7 @@ struct PlayScreen: View {
 
     private var topBar: some View {
         HStack(spacing: 16) {
-            RoundButton(symbol: "chevron.left", label: "返回", nudge: -2) { app.back() }
+            RoundButton(symbol: "chevron.left", label: tr("返回"), nudge: -2) { app.back() }
                 .accessibilityIdentifier("back")
             Text(play.song?.displayTitle ?? "")
                 .font(.round(22, .semibold))
@@ -44,7 +44,7 @@ struct PlayScreen: View {
             Spacer()
             if play.song != nil {
                 RoundButton(
-                    symbol: play.isDemo ? "stop.fill" : "play.fill", label: play.isDemo ? "停止" : "聽一次",
+                    symbol: play.isDemo ? "stop.fill" : "play.fill", label: play.isDemo ? tr("停止") : tr("聽一次"),
                     fill: play.isDemo ? .star : .ivory, nudge: play.isDemo ? 0 : 3
                 ) { play.toggleDemo() }
                 .accessibilityIdentifier("demo")
@@ -58,7 +58,7 @@ struct PlayScreen: View {
                     .contentShape(Circle())
             }
             .buttonStyle(PressStyle())
-            .accessibilityLabel(Text("音色"))
+            .accessibilityLabel(Text(tr("音色")))
             .accessibilityValue(Text(play.voice.name))
             .accessibilityIdentifier("voice")
             if play.song?.hasGuitar ?? true {
@@ -71,7 +71,7 @@ struct PlayScreen: View {
                         .contentShape(Circle())
                 }
                 .buttonStyle(PressStyle())
-                .accessibilityLabel(Text("換成\(play.instrument.other.name)"))
+                .accessibilityLabel(Text(tr("換成\(play.instrument.other.name)")))
                 .accessibilityIdentifier("switch")
             }
         }
@@ -141,13 +141,13 @@ struct Celebration: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .allowsHitTesting(false)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(Text("彈完了"))
+        .accessibilityLabel(Text(tr("彈完了")))
         .accessibilityIdentifier("celebration")
         .onAppear {
             withAnimation(reduceMotion ? .easeOut(duration: 0.3) : .spring(response: 0.55, dampingFraction: 0.6)) {
                 isOut = true
             }
-            UIAccessibility.post(notification: .announcement, argument: String(localized: "彈完了"))
+            UIAccessibility.post(notification: .announcement, argument: tr("彈完了"))
         }
     }
 }

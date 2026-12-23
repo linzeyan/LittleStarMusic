@@ -126,7 +126,7 @@ final class KeyboardView: UIView {
     private func updateValues() {
         for case let element as KeyElement in accessibilityElements ?? [] {
             element.accessibilityValue =
-                element.accessibilityIdentifier == target.map { "key-\($0)" } ? String(localized: "下一個") : nil
+                element.accessibilityIdentifier == target.map { "key-\($0)" } ? tr("下一個") : nil
         }
     }
 

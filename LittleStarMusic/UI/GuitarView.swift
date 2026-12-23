@@ -80,7 +80,7 @@ final class GuitarView: UIView {
 
     private lazy var strumElement: UIAccessibilityElement = {
         let element = StrumElement(accessibilityContainer: self)
-        element.accessibilityLabel = String(localized: "六條弦")
+        element.accessibilityLabel = tr("六條弦")
         element.accessibilityIdentifier = "strings"
         element.accessibilityTraits = [.playsSound, .button]
         element.activate = { [weak self] in
@@ -265,6 +265,8 @@ private final class ChordPad: UIView {
         super.init(frame: .zero)
         layer.cornerRadius = 28
         layer.cornerCurve = .continuous
+        layer.borderColor = Palette.ivory.cgColor
+        backgroundColor = Palette.note(chord.root)
         label.text = chord.rawValue
         label.font = .rounded(54)
         label.textColor = Palette.ink
@@ -291,15 +293,10 @@ private final class ChordPad: UIView {
     }
 
     func show(selected: Bool, next: Bool, hinting: Bool) {
-        let color = Palette.note(chord.root)
-        UIView.animate(withDuration: 0.15, delay: 0, options: [.beginFromCurrentState, .allowUserInteraction]) {
-            self.backgroundColor = selected ? color : color.mixed(with: Palette.dusk, 0.38)
-        }
-        layer.borderColor = Palette.ivory.cgColor
         layer.borderWidth = selected ? 7 : 0
         star.isHidden = !next
         accessibilityTraits = selected ? [.button, .selected] : .button
-        accessibilityValue = next ? String(localized: "下一個") : nil
+        accessibilityValue = next ? tr("下一個") : nil
         let bouncing = star.animation(forKey: "hint") != nil
         if hinting, !bouncing, !UIAccessibility.isReduceMotionEnabled {
             let pulse = CAKeyframeAnimation(keyPath: "transform.scale")

@@ -51,6 +51,11 @@ struct Song: Equatable, Sendable {
         chords.last { $0.start <= beat + 0.001 }?.chord
     }
 
+    func chordToStrum(at beat: Double) -> Chord? {
+        let step = Double(beatsPerStrum)
+        return chord(at: ((beat + 0.001) / step).rounded(.down) * step)
+    }
+
     var strokes: [Stroke] {
         guard hasGuitar else { return [] }
         let step = Double(beatsPerStrum)
@@ -64,8 +69,8 @@ struct Song: Equatable, Sendable {
         }
     }
 
-    var displayTitle: String {
-        guard let englishTitle, Bundle.main.preferredLocalizations.first == "en" else { return title }
+    @MainActor var displayTitle: String {
+        guard let englishTitle, Language.current == .english else { return title }
         return englishTitle
     }
 }

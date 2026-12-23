@@ -19,28 +19,28 @@ struct SongError: Error, Equatable {
 }
 
 extension SongError.Reason {
-    var message: String {
+    @MainActor var message: String {
         switch self {
         case .unknownSymbol(let text):
-            return String(localized: "看不懂「\(text)」。可以用 1–7、0、-、|，以及 [C] 這樣的和弦。")
+            return tr("看不懂「\(text)」。可以用 1–7、0、-、|，以及 [C] 這樣的和弦。")
         case .unknownChord(let text):
-            return String(localized: "沒有「\(text)」這個和弦。可以用 C、Dm、Em、F、G、Am。")
+            return tr("沒有「\(text)」這個和弦。可以用 C、Dm、Em、F、G、Am。")
         case .nothingToHold:
-            return String(localized: "「-」要放在一個音的後面。")
+            return tr("「-」要放在一個音的後面。")
         case .tooManyChords:
-            return String(localized: "一首曲子最多四個不同的和弦。")
+            return tr("一首曲子最多四個不同的和弦。")
         case .outOfRange(let text):
-            return String(localized: "「\(text)」太高或太低，琴鍵上沒有這個音。")
+            return tr("「\(text)」太高或太低，琴鍵上沒有這個音。")
         case .tooWide:
-            return String(localized: "最高音和最低音差太遠，最多十個白鍵。")
+            return tr("最高音和最低音差太遠，最多十個白鍵。")
         case .chordTooLate:
-            return String(localized: "第一個音前面就要有和弦。")
+            return tr("第一個音前面就要有和弦。")
         case .chordOffStrum(let text):
-            return String(localized: "「\(text)」不在刷弦的那一拍上，移到前後一拍。")
+            return tr("「\(text)」不在刷弦的那一拍上，移到前後一拍。")
         case .badNumber(let text):
-            return String(localized: "「\(text)」要填數字。")
+            return tr("「\(text)」要填數字。")
         case .empty:
-            return String(localized: "寫下第一個音，例如 1 1 5 5。")
+            return tr("寫下第一個音，例如 1 1 5 5。")
         }
     }
 }

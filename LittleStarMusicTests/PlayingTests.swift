@@ -82,6 +82,51 @@ final class PlayingTests: XCTestCase {
         }
     }
 
+    @MainActor
+    func testOnTheGuitarTheStarredNumberHasTheColourOfTheChordToPress() throws {
+        for entry in SongLibrary().builtIn where entry.song.hasGuitar {
+            let song = entry.song
+            var guide = Guide(song: song, instrument: .guitar)
+            while let stroke = guide.nextStroke {
+                let strip = ScoreStrip(
+                    song: song, current: guide.noteIndex, naming: .numbers, showsChords: true, tintsByChord: true)
+                let pads = GuitarView(chords: song.chordSet)
+                pads.show(selected: song.chordSet[0], next: stroke.chord, hinting: false)
+                let pad = pads.subviews.first { $0.accessibilityIdentifier == "chord-\(stroke.chord.rawValue)" }
+                XCTAssertEqual(
+                    strip.color(ofNote: guide.noteIndex), pad?.backgroundColor, "\(song.title) beat \(stroke.start)")
+                guide.advance()
+            }
+        }
+    }
+
+    @MainActor
+    func testOnTheKeyboardANumberKeepsTheColourOfItsKey() throws {
+        let strip = ScoreStrip(
+            song: try song("[F] 6 [G] 5"), current: 0, naming: .numbers, showsChords: false)
+        XCTAssertEqual(strip.color(ofNote: 0), Palette.note(6))
+        XCTAssertEqual(strip.color(ofNote: 1), Palette.note(5))
+    }
+
+    @MainActor
+    func testChoosingALanguageChangesWordsAndSongTitlesAtOnce() throws {
+        let before = Language.current
+        let saved = UserDefaults.standard.object(forKey: "AppleLanguages")
+        defer {
+            Language.current = before
+            UserDefaults.standard.set(saved, forKey: "AppleLanguages")
+        }
+        let song = try SongParser.parse("title: 小星星\nen: Twinkle\n1")
+        Language.english.choose()
+        XCTAssertEqual(Voice.classicalGuitar.name, "Classical guitar")
+        XCTAssertEqual(tr("換成\(Instrument.guitar.name)"), "Switch to Guitar")
+        XCTAssertEqual(song.displayTitle, "Twinkle")
+        Language.chinese.choose()
+        XCTAssertEqual(Voice.classicalGuitar.name, "古典吉他")
+        XCTAssertEqual(tr("換成\(Instrument.guitar.name)"), "換成吉他")
+        XCTAssertEqual(song.displayTitle, "小星星")
+    }
+
     func testNumbersStayReadableOnEveryNoteColour() {
         func light(_ color: UIColor) -> Double {
             var c = (CGFloat(0), CGFloat(0), CGFloat(0), CGFloat(0))
