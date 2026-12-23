@@ -1,0 +1,7 @@
+title: 瑪莉有隻小綿羊
+en: Mary Had a Little Lamb
+bpm: 110
+strum: 2
+art: 1f411
+[C] 3 2 1 2 | 3 3 3 - | [G] 2 2 2 - | [C] 3 5 5 - |
+[C] 3 2 1 2 | 3 3 3 3 | [G] 2 2 3 2 | [C] 1 - - - |

@@ -1,0 +1,7 @@
+title: 小鴨子
+en: All My Little Ducklings
+bpm: 110
+strum: 2
+art: 1f986
+[C] 1 2 3 4 | 5 - 5 - | [F] 6 6 6 6 | [C] 5 - - - | [F] 6 6 6 6 | [C] 5 - - - |
+[G] 4 4 4 4 | [C] 3 - 3 - | [G] 2 2 2 2 | [C] 1 - - - |

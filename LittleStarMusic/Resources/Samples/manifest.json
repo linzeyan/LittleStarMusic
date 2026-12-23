@@ -1,0 +1,550 @@
+{
+ "piano": {
+  "gain": 0.804,
+  "samples": [
+   {
+    "file": "piano/54.m4a",
+    "pitch": 53.974
+   },
+   {
+    "file": "piano/56.m4a",
+    "pitch": 55.925
+   },
+   {
+    "file": "piano/58.m4a",
+    "pitch": 57.9
+   },
+   {
+    "file": "piano/60.m4a",
+    "pitch": 59.914
+   },
+   {
+    "file": "piano/62.m4a",
+    "pitch": 61.869
+   },
+   {
+    "file": "piano/64.m4a",
+    "pitch": 63.939
+   },
+   {
+    "file": "piano/66.m4a",
+    "pitch": 65.918
+   },
+   {
+    "file": "piano/68.m4a",
+    "pitch": 68.002
+   },
+   {
+    "file": "piano/70.m4a",
+    "pitch": 69.922
+   },
+   {
+    "file": "piano/72.m4a",
+    "pitch": 71.973
+   },
+   {
+    "file": "piano/74.m4a",
+    "pitch": 74.009
+   },
+   {
+    "file": "piano/76.m4a",
+    "pitch": 75.988
+   },
+   {
+    "file": "piano/78.m4a",
+    "pitch": 78.005
+   },
+   {
+    "file": "piano/80.m4a",
+    "pitch": 80.028
+   },
+   {
+    "file": "piano/82.m4a",
+    "pitch": 82.036
+   },
+   {
+    "file": "piano/83.m4a",
+    "pitch": 83.038
+   },
+   {
+    "file": "piano/84.m4a",
+    "pitch": 83.988
+   }
+  ]
+ },
+ "electricPiano": {
+  "gain": 0.65,
+  "samples": [
+   {
+    "file": "electricPiano/56.m4a",
+    "pitch": 55.995
+   },
+   {
+    "file": "electricPiano/60.m4a",
+    "pitch": 59.998
+   },
+   {
+    "file": "electricPiano/64.m4a",
+    "pitch": 64.001
+   },
+   {
+    "file": "electricPiano/68.m4a",
+    "pitch": 67.995
+   },
+   {
+    "file": "electricPiano/72.m4a",
+    "pitch": 71.995
+   },
+   {
+    "file": "electricPiano/76.m4a",
+    "pitch": 75.999
+   },
+   {
+    "file": "electricPiano/80.m4a",
+    "pitch": 79.995
+   },
+   {
+    "file": "electricPiano/84.m4a",
+    "pitch": 83.995
+   }
+  ]
+ },
+ "fmPiano": {
+  "gain": 0.446,
+  "samples": [
+   {
+    "file": "fmPiano/56.m4a",
+    "pitch": 55.988
+   },
+   {
+    "file": "fmPiano/60.m4a",
+    "pitch": 59.987
+   },
+   {
+    "file": "fmPiano/64.m4a",
+    "pitch": 63.992
+   },
+   {
+    "file": "fmPiano/68.m4a",
+    "pitch": 67.988
+   },
+   {
+    "file": "fmPiano/72.m4a",
+    "pitch": 71.99
+   },
+   {
+    "file": "fmPiano/76.m4a",
+    "pitch": 75.992
+   },
+   {
+    "file": "fmPiano/80.m4a",
+    "pitch": 79.99
+   },
+   {
+    "file": "fmPiano/84.m4a",
+    "pitch": 83.99
+   }
+  ]
+ },
+ "pipeOrgan": {
+  "gain": 1.009,
+  "samples": [
+   {
+    "file": "pipeOrgan/54.m4a",
+    "pitch": 54.044,
+    "loopStart": 66150,
+    "loopEnd": 218482
+   },
+   {
+    "file": "pipeOrgan/57.m4a",
+    "pitch": 57.043,
+    "loopStart": 66150,
+    "loopEnd": 220358
+   },
+   {
+    "file": "pipeOrgan/60.m4a",
+    "pitch": 59.992,
+    "loopStart": 66150,
+    "loopEnd": 219162
+   },
+   {
+    "file": "pipeOrgan/63.m4a",
+    "pitch": 63.001,
+    "loopStart": 66150,
+    "loopEnd": 219500
+   },
+   {
+    "file": "pipeOrgan/66.m4a",
+    "pitch": 66.001,
+    "loopStart": 66150,
+    "loopEnd": 218534
+   },
+   {
+    "file": "pipeOrgan/69.m4a",
+    "pitch": 68.957,
+    "loopStart": 66150,
+    "loopEnd": 220002
+   },
+   {
+    "file": "pipeOrgan/72.m4a",
+    "pitch": 71.962,
+    "loopStart": 66150,
+    "loopEnd": 218347
+   },
+   {
+    "file": "pipeOrgan/75.m4a",
+    "pitch": 74.97,
+    "loopStart": 66150,
+    "loopEnd": 220494
+   },
+   {
+    "file": "pipeOrgan/78.m4a",
+    "pitch": 77.997,
+    "loopStart": 66150,
+    "loopEnd": 219819
+   },
+   {
+    "file": "pipeOrgan/81.m4a",
+    "pitch": 81.002,
+    "loopStart": 66150,
+    "loopEnd": 219117
+   },
+   {
+    "file": "pipeOrgan/84.m4a",
+    "pitch": 83.966,
+    "loopStart": 66150,
+    "loopEnd": 219030
+   }
+  ]
+ },
+ "smallOrgan": {
+  "gain": 0.587,
+  "samples": [
+   {
+    "file": "smallOrgan/54.m4a",
+    "pitch": 53.989,
+    "loopStart": 66150,
+    "loopEnd": 220429
+   },
+   {
+    "file": "smallOrgan/56.m4a",
+    "pitch": 55.995,
+    "loopStart": 66150,
+    "loopEnd": 219102
+   },
+   {
+    "file": "smallOrgan/58.m4a",
+    "pitch": 57.994,
+    "loopStart": 66150,
+    "loopEnd": 219614
+   },
+   {
+    "file": "smallOrgan/60.m4a",
+    "pitch": 59.998,
+    "loopStart": 66150,
+    "loopEnd": 218537
+   },
+   {
+    "file": "smallOrgan/62.m4a",
+    "pitch": 61.999,
+    "loopStart": 66150,
+    "loopEnd": 219355
+   },
+   {
+    "file": "smallOrgan/64.m4a",
+    "pitch": 63.992,
+    "loopStart": 66150,
+    "loopEnd": 219540
+   },
+   {
+    "file": "smallOrgan/66.m4a",
+    "pitch": 65.993,
+    "loopStart": 66150,
+    "loopEnd": 220185
+   },
+   {
+    "file": "smallOrgan/68.m4a",
+    "pitch": 67.995,
+    "loopStart": 66150,
+    "loopEnd": 220141
+   },
+   {
+    "file": "smallOrgan/70.m4a",
+    "pitch": 70.0,
+    "loopStart": 66150,
+    "loopEnd": 219335
+   },
+   {
+    "file": "smallOrgan/72.m4a",
+    "pitch": 71.99,
+    "loopStart": 66150,
+    "loopEnd": 220370
+   },
+   {
+    "file": "smallOrgan/74.m4a",
+    "pitch": 73.996,
+    "loopStart": 66150,
+    "loopEnd": 218295
+   },
+   {
+    "file": "smallOrgan/76.m4a",
+    "pitch": 75.999,
+    "loopStart": 66150,
+    "loopEnd": 219482
+   },
+   {
+    "file": "smallOrgan/78.m4a",
+    "pitch": 77.987,
+    "loopStart": 66150,
+    "loopEnd": 219067
+   },
+   {
+    "file": "smallOrgan/80.m4a",
+    "pitch": 79.993,
+    "loopStart": 66150,
+    "loopEnd": 220341
+   },
+   {
+    "file": "smallOrgan/82.m4a",
+    "pitch": 81.995,
+    "loopStart": 66150,
+    "loopEnd": 218572
+   },
+   {
+    "file": "smallOrgan/84.m4a",
+    "pitch": 84.004,
+    "loopStart": 66150,
+    "loopEnd": 220080
+   }
+  ]
+ },
+ "glockenspiel": {
+  "gain": 1.324,
+  "samples": [
+   {
+    "file": "glockenspiel/55.m4a",
+    "pitch": 55.082
+   },
+   {
+    "file": "glockenspiel/60.m4a",
+    "pitch": 60.117
+   },
+   {
+    "file": "glockenspiel/67.m4a",
+    "pitch": 67.118
+   },
+   {
+    "file": "glockenspiel/72.m4a",
+    "pitch": 72.153
+   },
+   {
+    "file": "glockenspiel/79.m4a",
+    "pitch": 79.157
+   },
+   {
+    "file": "glockenspiel/84.m4a",
+    "pitch": 84.244
+   }
+  ]
+ },
+ "xylophone": {
+  "gain": 0.765,
+  "samples": [
+   {
+    "file": "xylophone/55.m4a",
+    "pitch": 55.128
+   },
+   {
+    "file": "xylophone/60.m4a",
+    "pitch": 60.123
+   },
+   {
+    "file": "xylophone/67.m4a",
+    "pitch": 67.138
+   },
+   {
+    "file": "xylophone/72.m4a",
+    "pitch": 72.153
+   },
+   {
+    "file": "xylophone/79.m4a",
+    "pitch": 79.16
+   },
+   {
+    "file": "xylophone/84.m4a",
+    "pitch": 84.166
+   }
+  ]
+ },
+ "marimba": {
+  "gain": 0.69,
+  "samples": [
+   {
+    "file": "marimba/55.m4a",
+    "pitch": 54.999
+   },
+   {
+    "file": "marimba/59.m4a",
+    "pitch": 59.025
+   },
+   {
+    "file": "marimba/65.m4a",
+    "pitch": 64.996
+   },
+   {
+    "file": "marimba/72.m4a",
+    "pitch": 72.045
+   },
+   {
+    "file": "marimba/79.m4a",
+    "pitch": 78.977
+   },
+   {
+    "file": "marimba/83.m4a",
+    "pitch": 83.001
+   }
+  ]
+ },
+ "classicalGuitar": {
+  "gain": 1.303,
+  "samples": [
+   {
+    "file": "classicalGuitar/40.m4a",
+    "pitch": 40.005
+   },
+   {
+    "file": "classicalGuitar/41.m4a",
+    "pitch": 41.051
+   },
+   {
+    "file": "classicalGuitar/43.m4a",
+    "pitch": 43.058
+   },
+   {
+    "file": "classicalGuitar/45.m4a",
+    "pitch": 45.227
+   },
+   {
+    "file": "classicalGuitar/47.m4a",
+    "pitch": 47.037
+   },
+   {
+    "file": "classicalGuitar/48.m4a",
+    "pitch": 48.219
+   },
+   {
+    "file": "classicalGuitar/50.m4a",
+    "pitch": 50.023
+   },
+   {
+    "file": "classicalGuitar/52.m4a",
+    "pitch": 52.023
+   },
+   {
+    "file": "classicalGuitar/53.m4a",
+    "pitch": 53.009
+   },
+   {
+    "file": "classicalGuitar/54.m4a",
+    "pitch": 53.997
+   },
+   {
+    "file": "classicalGuitar/55.m4a",
+    "pitch": 54.872
+   },
+   {
+    "file": "classicalGuitar/56.m4a",
+    "pitch": 56.002
+   },
+   {
+    "file": "classicalGuitar/57.m4a",
+    "pitch": 56.983
+   },
+   {
+    "file": "classicalGuitar/58.m4a",
+    "pitch": 58.124
+   },
+   {
+    "file": "classicalGuitar/59.m4a",
+    "pitch": 59.089
+   },
+   {
+    "file": "classicalGuitar/60.m4a",
+    "pitch": 60.109
+   },
+   {
+    "file": "classicalGuitar/61.m4a",
+    "pitch": 61.176
+   },
+   {
+    "file": "classicalGuitar/62.m4a",
+    "pitch": 62.078
+   },
+   {
+    "file": "classicalGuitar/63.m4a",
+    "pitch": 63.089
+   },
+   {
+    "file": "classicalGuitar/64.m4a",
+    "pitch": 64.01
+   },
+   {
+    "file": "classicalGuitar/65.m4a",
+    "pitch": 65.026
+   },
+   {
+    "file": "classicalGuitar/66.m4a",
+    "pitch": 66.029
+   },
+   {
+    "file": "classicalGuitar/67.m4a",
+    "pitch": 67.029
+   }
+  ]
+ },
+ "steelGuitar": {
+  "gain": 0.902,
+  "samples": [
+   {
+    "file": "steelGuitar/40.m4a",
+    "pitch": 39.934
+   },
+   {
+    "file": "steelGuitar/42.m4a",
+    "pitch": 41.831
+   },
+   {
+    "file": "steelGuitar/45.m4a",
+    "pitch": 44.844
+   },
+   {
+    "file": "steelGuitar/48.m4a",
+    "pitch": 47.886
+   },
+   {
+    "file": "steelGuitar/51.m4a",
+    "pitch": 50.958
+   },
+   {
+    "file": "steelGuitar/54.m4a",
+    "pitch": 53.942
+   },
+   {
+    "file": "steelGuitar/57.m4a",
+    "pitch": 56.964
+   },
+   {
+    "file": "steelGuitar/60.m4a",
+    "pitch": 59.976
+   },
+   {
+    "file": "steelGuitar/63.m4a",
+    "pitch": 62.958
+   },
+   {
+    "file": "steelGuitar/66.m4a",
+    "pitch": 66.029
+   }
+  ]
+ }
+}

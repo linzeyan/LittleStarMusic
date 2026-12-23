@@ -1,0 +1,9 @@
+/docs
+
+LittleStarMusic.xcodeproj/
+*.xcuserstate
+xcuserdata/
+build/
+screenshots/
+.DS_Store
+__pycache__

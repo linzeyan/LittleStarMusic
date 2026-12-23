@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D2A63"/><stop offset="1" stop-color="#2E3F86"/></linearGradient></defs>
+<rect width="1024" height="1024" fill="url(#sky)"/><rect x="9.0" y="-60" width="323.3" height="1010" rx="64" fill="#FFF8EA"/><circle cx="170.7" cy="806" r="98" fill="#FF7A74"/><rect x="350.3" y="-60" width="323.3" height="1010" rx="64" fill="#FFF8EA"/><circle cx="512.0" cy="806" r="98" fill="#F7D038"/><rect x="691.7" y="-60" width="323.3" height="1010" rx="64" fill="#FFF8EA"/><circle cx="853.3" cy="806" r="98" fill="#4FC0EC"/><rect x="241.3" y="-60" width="200" height="500" rx="44" fill="#18214D"/><rect x="582.7" y="-60" width="200" height="500" rx="44" fill="#18214D"/>
+<polygon points="512.0,132.0 610.7,296.1 797.3,339.3 671.8,483.9 688.3,674.7 512.0,600.0 335.7,674.7 352.2,483.9 226.7,339.3 413.3,296.1" fill="#FFD84A" stroke="#18214D" stroke-width="88" stroke-linejoin="round"/>
+<polygon points="512.0,132.0 610.7,296.1 797.3,339.3 671.8,483.9 688.3,674.7 512.0,600.0 335.7,674.7 352.2,483.9 226.7,339.3 413.3,296.1" fill="#FFD84A" stroke="#FFD84A" stroke-width="36" stroke-linejoin="round"/>
+</svg>
