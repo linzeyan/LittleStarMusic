@@ -37,8 +37,8 @@ struct Guide: Equatable {
         return true
     }
 
-    mutating func strum(_ chord: Chord) -> Stroke? {
-        guard let stroke = nextStroke, stroke.chord == chord else { return nil }
+    mutating func pluck(string: Int, chord: Chord) -> Stroke? {
+        guard let stroke = nextStroke, stroke.chord == chord, stroke.string == string else { return nil }
         advance()
         return stroke
     }

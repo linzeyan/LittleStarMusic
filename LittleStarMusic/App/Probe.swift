@@ -23,9 +23,9 @@
                 if let midi = app.play?.nextMidi {
                     app.play?.press(midi)
                     app.play?.lift(midi)
-                } else if let chord = app.play?.nextChord {
-                    app.play?.selectedChord = chord
-                    app.play?.strummed()
+                } else if let stroke = app.play?.litStroke {
+                    app.play?.choose(stroke.chord)
+                    _ = app.play?.pluck(string: stroke.string, velocity: 0.5, counts: true)
                 }
             }
             if defaults.bool(forKey: "demo") { app.play?.toggleDemo() }

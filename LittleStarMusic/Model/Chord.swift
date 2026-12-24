@@ -30,5 +30,11 @@ enum Chord: String, CaseIterable, Sendable {
         }
     }
 
+    func string(for midi: Midi?) -> Int {
+        guard let midi else { return strings.firstIndex { Pitch.degree(of: $0) == root }! }
+        let same = strings.indices.filter { Pitch.pitchClass(strings[$0]) == Pitch.pitchClass(midi) }
+        return (same.isEmpty ? Array(strings.indices) : same).min { abs(strings[$0] - midi) < abs(strings[$1] - midi) }!
+    }
+
     static let freePlay: [Chord] = [.c, .f, .g, .am]
 }

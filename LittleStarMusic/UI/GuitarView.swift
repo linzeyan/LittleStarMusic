@@ -8,9 +8,9 @@ struct Guitar: UIViewRepresentable {
 
     func updateUIView(_ view: GuitarView, context: Context) {
         view.onChord = { [weak play] in play?.choose($0) }
-        view.onPluck = { [weak play] in play?.pluck(string: $0, velocity: $1) }
-        view.onStrum = { [weak play] in play?.strummed() }
-        view.show(selected: play.selectedChord, next: play.nextChord, hinting: play.isHinting)
+        view.onPluck = { [weak play] in play?.pluck(string: $0, velocity: $1, counts: $2) ?? false }
+        view.show(
+            selected: play.selectedChord, next: play.nextChord, lit: play.litStroke, hinting: play.isHinting)
         view.showAutoStrum(play.autoStrums)
     }
 }
@@ -19,10 +19,10 @@ final class GuitarView: UIView {
     static let stringCount = 6
     private static let padWidth: CGFloat = 190
     private static let gap: CGFloat = 12
+    private static let sameHand: TimeInterval = 0.1
 
     var onChord: (Chord) -> Void = { _ in }
-    var onPluck: (Int, Float) -> Void = { _, _ in }
-    var onStrum: () -> Void = {}
+    var onPluck: (_ string: Int, _ velocity: Float, _ counts: Bool) -> Bool = { _, _, _ in false }
 
     private struct Finger {
         var last: CGPoint
@@ -35,7 +35,10 @@ final class GuitarView: UIView {
     private let hole = CAShapeLayer()
     private let rosette = CAShapeLayer()
     private let bridge = CALayer()
-    private var strings: [CAShapeLayer] = []
+    private let edge = CAShapeLayer()
+    private(set) var strings: [CAShapeLayer] = []
+    private var lit: Stroke?
+    private var countedAt = -Double.infinity
     private var energy = [CGFloat](repeating: 0, count: stringCount)
     private var phase: CGFloat = 0
     private var ticker: CADisplayLink?
@@ -55,12 +58,16 @@ final class GuitarView: UIView {
         rosette.lineDashPattern = [5, 5]
         bridge.backgroundColor = Palette.rosewood.cgColor
         bridge.cornerRadius = 12
-        for item in [body, rosette, hole, bridge] { layer.addSublayer(item) }
+        edge.fillColor = nil
+        edge.strokeColor = Palette.ink.cgColor
+        edge.lineWidth = 28
+        edge.isHidden = true
+        for item in [body, rosette, hole, bridge, edge] { layer.addSublayer(item) }
         for index in 0..<Self.stringCount {
             let string = CAShapeLayer()
             string.fillColor = nil
             string.strokeColor = Palette.ivory.cgColor
-            string.lineWidth = 9 - CGFloat(index)
+            string.lineWidth = Self.width(ofString: index)
             string.shadowColor = UIColor.black.cgColor
             string.shadowOpacity = 0.3
             string.shadowRadius = 1
@@ -85,8 +92,8 @@ final class GuitarView: UIView {
         element.accessibilityTraits = [.playsSound, .button]
         element.activate = { [weak self] in
             guard let self else { return }
-            for index in 0..<Self.stringCount { pluck(index, velocity: 0.8) }
-            onStrum()
+            var counted = false
+            for index in 0..<Self.stringCount { counted = pluck(index, velocity: 0.8, counts: !counted) || counted }
         }
         return element
     }()
@@ -129,6 +136,8 @@ final class GuitarView: UIView {
         strumElement.accessibilityFrameInContainerSpace = stringArea
     }
 
+    private static func width(ofString index: Int) -> CGFloat { 9 - CGFloat(index) }
+
     private func y(ofString index: Int) -> CGFloat {
         stringArea.minY + stringArea.height * (CGFloat(index) + 0.5) / CGFloat(Self.stringCount)
     }
@@ -143,6 +152,7 @@ final class GuitarView: UIView {
             path.addQuadCurve(
                 to: CGPoint(x: end, y: y), control: CGPoint(x: (stringArea.minX + end) / 2, y: y + swing * 2))
             string.path = path
+            if index == lit?.string { edge.path = path }
         }
     }
 
@@ -174,9 +184,47 @@ final class GuitarView: UIView {
         }
     }
 
-    func show(selected: Chord, next: Chord?, hinting: Bool) {
+    func show(selected: Chord, next: Chord?, lit: Stroke?, hinting: Bool) {
         for pad in pads {
-            pad.show(selected: pad.chord == selected, next: pad.chord == next, hinting: hinting && pad.chord == next)
+            let isNext = pad.chord == next
+            pad.show(selected: pad.chord == selected, next: isNext, hinting: hinting && isNext && next != selected)
+        }
+        light(lit)
+        pulse(hinting && next == selected)
+    }
+
+    private func light(_ stroke: Stroke?) {
+        guard stroke != lit else { return }
+        pulse(false)
+        lit = stroke
+        CATransaction.begin()
+        CATransaction.setDisableActions(true)
+        for (index, string) in strings.enumerated() {
+            let isLit = index == stroke?.string
+            string.strokeColor =
+                (isLit ? stroke.map { Palette.note($0.chord.root) } ?? Palette.ivory : Palette.ivory).cgColor
+            string.lineWidth = isLit ? 18 : Self.width(ofString: index)
+        }
+        edge.isHidden = stroke == nil
+        drawStrings()
+        CATransaction.commit()
+    }
+
+    private func pulse(_ on: Bool) {
+        guard let lit else { return }
+        let bouncing = edge.animation(forKey: "hint") != nil
+        for item in [edge, strings[lit.string]] {
+            if on, !bouncing, !UIAccessibility.isReduceMotionEnabled {
+                let width = item.lineWidth
+                let pulse = CAKeyframeAnimation(keyPath: "lineWidth")
+                pulse.values = [width, width + 14, width, width]
+                pulse.keyTimes = [0, 0.2, 0.4, 1]
+                pulse.duration = 1.5
+                pulse.repeatCount = .infinity
+                item.add(pulse, forKey: "hint")
+            } else if !on, bouncing {
+                item.removeAnimation(forKey: "hint")
+            }
         }
     }
 
@@ -186,27 +234,39 @@ final class GuitarView: UIView {
         for index in 0..<Self.stringCount { shake(index, 0.8) }
     }
 
-    private func pluck(_ index: Int, velocity: Float) {
-        onPluck(index, velocity)
+    private func pluck(_ index: Int, velocity: Float, counts: Bool) -> Bool {
         shake(index, CGFloat(velocity))
+        return onPluck(index, velocity, counts)
+    }
+
+    private func pluck(_ index: Int, velocity: Float, by finger: inout Finger, at time: TimeInterval) {
+        let counts = finger.tracker.isFresh && time - countedAt >= Self.sameHand
+        guard pluck(index, velocity: velocity, counts: counts) else { return }
+        finger.tracker.count()
+        countedAt = time
+    }
+
+    private func position(of y: CGFloat) -> Double {
+        Double((y - stringArea.minY) / stringArea.height) * Double(Self.stringCount) - 0.5
     }
 
     override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
         #if PROBE
             Probe.touched(touches.first)
         #endif
-        for touch in touches {
-            let point = touch.location(in: self)
-            guard stringArea.contains(point) else { continue }
-            var finger = Finger(last: point, time: touch.timestamp)
-            let index = min(
-                Self.stringCount - 1, Int((point.y - stringArea.minY) / stringArea.height * CGFloat(Self.stringCount)))
-            if abs(point.y - y(ofString: index)) < stringArea.height / CGFloat(Self.stringCount) * 0.32 {
-                pluck(index, velocity: 0.7)
-                _ = finger.tracker.cross(string: index, direction: 0)
-            }
-            fingers[ObjectIdentifier(touch)] = finger
+        for touch in touches { land(ObjectIdentifier(touch), at: touch.location(in: self), time: touch.timestamp) }
+    }
+
+    func land(_ id: ObjectIdentifier, at point: CGPoint, time: TimeInterval) {
+        guard stringArea.contains(point) else { return }
+        var finger = Finger(last: point, time: time)
+        let position = position(of: point.y)
+        let index = min(Self.stringCount - 1, max(0, Int(position.rounded())))
+        if abs(position - Double(index)) < (index == lit?.string ? 0.5 : 0.32) {
+            finger.tracker.land(on: index)
+            pluck(index, velocity: 0.7, by: &finger, at: time)
         }
+        fingers[id] = finger
     }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -217,24 +277,23 @@ final class GuitarView: UIView {
         }
     }
 
-    private func drag(_ id: ObjectIdentifier, to point: CGPoint, at time: TimeInterval) {
+    func drag(_ id: ObjectIdentifier, to point: CGPoint, at time: TimeInterval) {
         guard var finger = fingers[id] else { return }
         let from = finger.last.y
         let down = point.y > from
         let speed = abs(point.y - from) / CGFloat(max(0.004, time - finger.time))
         let velocity = Float(min(1, max(0.45, 0.45 + speed / 3200)))
         let order = down ? Array(0..<Self.stringCount) : (0..<Self.stringCount).reversed()
-        var strums = 0
         for index in order {
             let line = y(ofString: index)
             guard down ? (from < line && line <= point.y) : (point.y <= line && line < from) else { continue }
-            pluck(index, velocity: velocity)
-            if finger.tracker.cross(string: index, direction: down ? 1 : -1) { strums += 1 }
+            finger.tracker.cross(string: index, direction: down ? 1 : -1)
+            pluck(index, velocity: velocity, by: &finger, at: time)
         }
+        finger.tracker.move(to: position(of: point.y))
         finger.last = point
         finger.time = time
         fingers[id] = finger
-        for _ in 0..<strums { onStrum() }
     }
 
     override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
@@ -310,13 +369,23 @@ private final class ChordPad: UIView {
         }
     }
 
-    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { onTouch(chord) }
+    private func press(_ isDown: Bool) {
+        guard !UIAccessibility.isReduceMotionEnabled else { return }
+        UIView.animate(withDuration: 0.12, delay: 0, options: [.beginFromCurrentState, .curveEaseOut]) {
+            self.transform = isDown ? CGAffineTransform(scaleX: 0.96, y: 0.96) : .identity
+        }
+    }
+
+    override func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) {
+        press(true)
+        onTouch(chord)
+    }
 
     override func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) {}
 
-    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { press(false) }
 
-    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) {}
+    override func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { press(false) }
 
     override func accessibilityActivate() -> Bool {
         onTouch(chord)

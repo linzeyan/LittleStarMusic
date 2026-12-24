@@ -38,6 +38,17 @@ final class PlayThroughTests: XCTestCase {
         XCTAssertGreaterThanOrEqual(strums, 3)
     }
 
+    func testTouchingOneLitStringAtATimeFinishesASong() {
+        let driver = AppDriver("-open", "play", "-instrument", "guitar", "-song", "01-twinkle-twinkle", "-steps", "42")
+        XCTAssertTrue(driver.next.waitForExistence(timeout: 8))
+        for string in [5, 5, 4, 4, 4, 4] {
+            XCTAssertFalse(driver.element("celebration").exists)
+            if !driver.next.isSelected { driver.next.tap() }
+            driver.pluck(string: string)
+        }
+        XCTAssertTrue(driver.element("celebration").waitForExistence(timeout: 2))
+    }
+
     func testAnotherSoundAndTheOtherInstrumentAreOneTapAway() {
         let driver = AppDriver("-open", "play", "-song", "01-twinkle-twinkle")
         driver.tap("voice")

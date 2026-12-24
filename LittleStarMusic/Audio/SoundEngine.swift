@@ -11,7 +11,7 @@ final class SoundEngine {
     private let mixer = Mixer()
     private var engine = AVAudioEngine()
     private var banks: [Voice: SampleBank] = [:]
-    private var lastID: NoteID = 0
+    private(set) var lastID: NoteID = 0
 
     init() {
         let center = NotificationCenter.default

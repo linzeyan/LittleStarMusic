@@ -18,6 +18,7 @@ struct Stroke: Equatable, Sendable {
     var chord: Chord
     var start: Double
     var notes: [Int]
+    var string: Int
 }
 
 struct Song: Equatable, Sendable {
@@ -65,7 +66,9 @@ struct Song: Equatable, Sendable {
                 notes[$0].midi != nil && notes[$0].start >= start - 0.001
                     && notes[$0].start < start + step - 0.001
             }
-            return Stroke(chord: chord, start: start, notes: inside)
+            let sung = inside.first ?? notes.lastIndex { $0.midi != nil && $0.start <= start + 0.001 }
+            let string = chord.string(for: sung.flatMap { notes[$0].midi })
+            return Stroke(chord: chord, start: start, notes: inside, string: string)
         }
     }
 

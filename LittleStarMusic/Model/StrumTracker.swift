@@ -1,14 +1,23 @@
 struct StrumTracker {
-    static let stringsPerStrum = 3
+    static let turnDistance = 0.3
 
+    private(set) var isFresh = true
     private var direction = 0
-    private var crossed: Set<Int> = []
+    private var last: Int?
+    private var reach = 0.0
 
-    mutating func cross(string: Int, direction new: Int) -> Bool {
-        if new != 0, direction != 0, new != direction { crossed = [] }
-        if new != 0 { direction = new }
-        let before = crossed.count
-        crossed.insert(string)
-        return before < Self.stringsPerStrum && crossed.count == Self.stringsPerStrum
+    mutating func land(on string: Int) { last = string }
+
+    mutating func cross(string: Int, direction new: Int) {
+        if direction != 0, new != direction, reach >= Self.turnDistance { isFresh = true }
+        direction = new
+        last = string
+        reach = 0
     }
+
+    mutating func move(to position: Double) {
+        if let last { reach = max(reach, abs(position - Double(last))) }
+    }
+
+    mutating func count() { isFresh = false }
 }

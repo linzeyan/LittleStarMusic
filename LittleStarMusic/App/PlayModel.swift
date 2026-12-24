@@ -36,6 +36,7 @@ final class PlayModel: ObservableObject {
 
     var nextMidi: Midi? { isDemo || isCelebrating ? nil : guide?.nextMidi }
     var nextChord: Chord? { isDemo || isCelebrating ? nil : guide?.nextStroke?.chord }
+    var litStroke: Stroke? { isCelebrating ? nil : guide?.nextStroke }
 
     func press(_ midi: Midi) {
         if let old = held[midi] { sound.lift(old, voice: voice) }
@@ -49,20 +50,17 @@ final class PlayModel: ObservableObject {
         sound.lift(note, voice: voice)
     }
 
-    func pluck(string: Int, velocity: Float) {
+    func pluck(string: Int, velocity: Float, counts: Bool) -> Bool {
         sound.play(selectedChord.strings[string], voice: voice, velocity: velocity, string: string)
-    }
-
-    func choose(_ chord: Chord) {
-        selectedChord = chord
-        strumAlone(velocity: 0.6)
-    }
-
-    func strummed() {
-        guard !isDemo, !isCelebrating, let stroke = guide?.strum(selectedChord) else { return }
+        guard counts, !isDemo, !isCelebrating, let stroke = guide?.pluck(string: string, chord: selectedChord) else {
+            return false
+        }
         playTune(of: stroke)
         moved()
+        return true
     }
+
+    func choose(_ chord: Chord) { selectedChord = chord }
 
     func preview() {
         if instrument == .guitar {

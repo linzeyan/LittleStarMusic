@@ -26,6 +26,10 @@ struct AppDriver {
         ).firstMatch
     }
 
+    func pluck(string: Int) {
+        element("strings").coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: (Double(string) + 0.5) / 6)).tap()
+    }
+
     func strum() {
         let strings = element("strings")
         strings.coordinate(withNormalizedOffset: CGVector(dx: 0.6, dy: 0.02)).press(
