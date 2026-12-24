@@ -16,7 +16,7 @@ Little Star Music: a keyboard and a guitar for children 5 and under, on iPad.
 
 ## 安裝
 
-即將在 App Store 推出。需要 iPad 和 iPadOS 15 以上，橫向使用。
+[在 App Store 免費下載](https://apps.apple.com/app/%E5%B0%8F%E6%98%9F%E6%98%9F%E6%A8%82%E5%99%A8/id6851136885)。需要 iPad 和 iPadOS 15 以上，橫向使用。
 
 ## 自己寫曲子
 

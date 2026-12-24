@@ -23,6 +23,10 @@ a:focus-visible,button:focus-visible{outline:4px solid var(--star);outline-offse
 h1{font-size:clamp(2.75rem,10vw,5.5rem);font-weight:800;letter-spacing:.02em}
 .lead{font-size:clamp(1.2rem,3.2vw,1.6rem);line-height:1.6;max-width:24em;margin:20px 0 12px}
 .meta{margin:0;color:#cfd7f5}
+.get{display:inline-flex;align-items:center;min-height:56px;padding:0 28px;margin:12px 0 16px;border-radius:18px;
+  background:var(--star);color:var(--ink);font-weight:800;font-size:1.15rem;text-decoration:none;transition:scale .12s}
+.get:active{scale:.96}
+.get:focus-visible{outline-color:var(--ivory);border-radius:18px}
 
 .keys{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-width:1240px;margin:0 auto;padding-inline:6px}
 .keys button{appearance:none;border:0;margin:0;padding:0 0 18px;height:clamp(180px,30vw,340px);cursor:pointer;
