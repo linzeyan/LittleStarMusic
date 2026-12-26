@@ -32,7 +32,7 @@ extension SongError.Reason {
         case .outOfRange(let text):
             return tr("「\(text)」太高或太低，琴鍵上沒有這個音。")
         case .tooWide:
-            return tr("最高音和最低音差太遠，最多十個白鍵。")
+            return tr("最高音和最低音差太遠，最多十一個白鍵。")
         case .chordTooLate:
             return tr("第一個音前面就要有和弦。")
         case .chordOffStrum(let text):

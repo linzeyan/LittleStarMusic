@@ -23,7 +23,7 @@ struct Stroke: Equatable, Sendable {
 
 struct Song: Equatable, Sendable {
     static let maxChords = 4
-    static let maxWhiteKeys = 10
+    static let maxWhiteKeys = 11
     static let lowest: Midi = 55
     static let highest: Midi = 84
 

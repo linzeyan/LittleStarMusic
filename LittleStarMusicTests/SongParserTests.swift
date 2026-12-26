@@ -47,6 +47,8 @@ final class SongParserTests: XCTestCase {
         XCTAssertEqual(reason("[C] 1 | [Dm] 1 | [F] 1 | [G] 1 | [Am] 1"), .tooManyChords)
         XCTAssertEqual(reason("4,"), .outOfRange("4,"))
         XCTAssertEqual(reason("5, 1 5'"), .tooWide)
+        XCTAssertEqual(reason("3 1' 7'"), .tooWide)
+        XCTAssertNil(reason("3 1' 6'"), "Four Seasons Red and Moonlight Sorrow need eleven white keys")
         XCTAssertEqual(reason("  "), .empty)
         XCTAssertEqual(reason("0 0"), .empty)
     }
@@ -100,6 +102,13 @@ final class SongParserTests: XCTestCase {
         XCTAssertEqual(library.mine.map(\.song.notes.count), [1])
         try library.delete(saved.id)
         XCTAssertTrue(SongLibrary(folder: folder).mine.isEmpty)
+    }
+
+    @MainActor
+    func testFB20261226e_LittleBeeRestsOnMiTheFirstTimeAndOnDoAtTheEnd() throws {
+        let song = try XCTUnwrap(SongLibrary().builtIn.first { $0.id == "05-little-bee" }?.song)
+        XCTAssertEqual(song.notes.filter { $0.bar == 6 || $0.bar == 7 }.map(\.midi), [60, 64, 67, 67, 64])
+        XCTAssertEqual(song.notes.suffix(5).map(\.midi), [60, 64, 67, 67, 60])
     }
 
     func testFB20261226d_ANoteWithARowOfDotsIsNamedInsteadOfLastingForever() throws {

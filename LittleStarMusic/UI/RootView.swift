@@ -7,10 +7,17 @@ struct RootView: View {
     var body: some View {
         ZStack {
             Sky()
-            switch app.screen {
-            case .home: HomeView(app: app, library: library).transition(.opacity)
-            case .shelf: ShelfView(app: app, library: library).transition(.opacity)
-            case .play: if let play = app.play { PlayScreen(app: app, play: play).transition(.opacity) }
+            if app.screen == .home {
+                HomeView(app: app, library: library).transition(.opacity)
+            } else {
+                ShelfView(app: app, library: library)
+                    .opacity(app.screen == .shelf ? 1 : 0)
+                    .allowsHitTesting(app.screen == .shelf)
+                    .accessibilityHidden(app.screen != .shelf)
+                    .transition(.opacity)
+            }
+            if app.screen == .play, let play = app.play {
+                PlayScreen(app: app, play: play).transition(.opacity)
             }
         }
         .animation(.easeOut(duration: 0.18), value: app.screen)

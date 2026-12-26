@@ -15,7 +15,7 @@
 "「-」要放在一個音的後面。" = "Put “-” after a note.";
 "一首曲子最多四個不同的和弦。" = "A song can use up to four different chords.";
 "「%@」太高或太低，琴鍵上沒有這個音。" = "“%@” is too high or too low for the keys.";
-"最高音和最低音差太遠，最多十個白鍵。" = "The highest and lowest notes are too far apart. They have to fit on ten white keys.";
+"最高音和最低音差太遠，最多十一個白鍵。" = "The highest and lowest notes are too far apart. They have to fit on eleven white keys.";
 "第一個音前面就要有和弦。" = "Put a chord before the first note.";
 "「%@」不在刷弦的那一拍上，移到前後一拍。" = "“%@” isn't on a beat that is strummed. Move it to the beat before or after.";
 "「%@」要填數字。" = "“%@” needs a number.";

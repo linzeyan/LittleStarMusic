@@ -1,3 +1,4 @@
+import SwiftUI
 import UIKit
 import XCTest
 
@@ -146,6 +147,34 @@ final class PlayingTests: XCTestCase {
         let high = KeyLayout(width: 1024, song: try song("4 1' 6'"))
         XCTAssertTrue(high.whites.contains(65) && high.whites.contains(81))
         XCTAssertLessThanOrEqual(high.whites.count, 10)
+        for width in [1024.0, 1133, 1194, 1376] {
+            let wide = KeyLayout(width: width, song: try song("3 1' 6'"))
+            XCTAssertEqual(wide.whites, [64, 65, 67, 69, 71, 72, 74, 76, 77, 79, 81], "\(width)")
+        }
+        let narrow = KeyLayout(width: 1024, song: try song("5 1' 4'"))
+        XCTAssertEqual(narrow.whites.count, 7, "keys get narrower only for a tune that needs all eleven")
+    }
+
+    @MainActor
+    func testFB20261226f_BackFromASongReturnsToTheSamePlaceOnTheShelf() throws {
+        func scrollView(in view: UIView) -> UIScrollView? {
+            (view as? UIScrollView) ?? view.subviews.lazy.compactMap(scrollView).first
+        }
+        func settle() { RunLoop.main.run(until: Date().addingTimeInterval(0.6)) }
+        let app = AppModel()
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let window = UIWindow(windowScene: scene)
+        window.rootViewController = UIHostingController(rootView: RootView(app: app, library: app.library))
+        window.isHidden = false
+        app.openShelf(.keyboard)
+        settle()
+        try XCTUnwrap(scrollView(in: window)).contentOffset.y = 400
+        settle()
+        app.open(app.library.builtIn.last?.song)
+        settle()
+        app.back()
+        settle()
+        XCTAssertEqual(try XCTUnwrap(scrollView(in: window)).contentOffset.y, 400, accuracy: 1)
     }
 
     func testAPointFindsTheKeyDrawnThere() {

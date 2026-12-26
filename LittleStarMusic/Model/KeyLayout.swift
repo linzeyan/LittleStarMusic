@@ -9,7 +9,7 @@ struct KeyLayout: Equatable {
         let low = min(Pitch.middleC, KeyLayout.whites(covering: range).first!)
         var keys = KeyLayout.whites(covering: low...max(low, range.upperBound))
         while keys.count < usual { keys.append(KeyLayout.white(after: keys.last!)) }
-        if keys.count > Song.maxWhiteKeys, keys.count > usual {
+        if keys.count > 10, keys.count > usual {
             keys = KeyLayout.whites(covering: range)
         }
         whites = keys
