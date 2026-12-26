@@ -3,15 +3,18 @@ import os
 
 @MainActor
 final class SoundEngine {
-    typealias NoteID = UInt64
+    struct Note {
+        fileprivate let id: UInt64
+        fileprivate let release: Double?
+    }
 
     static let log = Logger(subsystem: "com.zeyanlin.littlestarmusic", category: "sound")
     private static let level: Float = 0.6
 
-    private let mixer = Mixer()
+    let mixer = Mixer()
     private var engine = AVAudioEngine()
     private var banks: [Voice: SampleBank] = [:]
-    private(set) var lastID: NoteID = 0
+    private(set) var lastID: UInt64 = 0
 
     init() {
         let center = NotificationCenter.default
@@ -48,6 +51,9 @@ final class SoundEngine {
             let node = mixer.makeNode(rate: rate > 0 ? rate : 48_000)
             engine.attach(node)
             engine.connect(node, to: engine.mainMixerNode, format: node.outputFormat(forBus: 0))
+            #if PROBE
+                if UserDefaults.standard.bool(forKey: "silent") { engine.mainMixerNode.outputVolume = 0 }
+            #endif
             engine.prepare()
             try engine.start()
         } catch {
@@ -58,18 +64,19 @@ final class SoundEngine {
     @discardableResult
     func play(
         _ midi: Midi, voice: Voice, velocity: Float = 1, after delay: Double = 0, string: Int? = nil
-    ) -> NoteID {
+    ) -> Note {
         lastID += 1
-        guard let bank = banks[voice] else { return lastID }
+        let note = Note(id: lastID, release: voice.release)
+        guard let bank = banks[voice] else { return note }
         mixer.start(
             Mixer.Start(
                 id: lastID, sample: bank.nearest(to: midi), pitch: Double(midi),
                 gain: bank.gain * Self.level * velocity, delay: delay, group: string.map { $0 + 1 } ?? 0))
-        return lastID
+        return note
     }
 
-    func lift(_ note: NoteID, voice: Voice) {
-        if let seconds = voice.release { mixer.release(note, seconds: seconds) }
+    func lift(_ note: Note) {
+        if let seconds = note.release { mixer.release(note.id, seconds: seconds) }
     }
 
     func stopAll() { mixer.releaseAll(seconds: 0.15) }

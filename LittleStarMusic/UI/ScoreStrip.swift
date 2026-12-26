@@ -9,12 +9,12 @@ struct ScoreStrip: View {
     var bead: CGFloat = 64
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
-    private struct Place {
+    struct Place {
         var x: CGFloat
         var width: CGFloat
     }
 
-    private var places: [Place] {
+    var places: [Place] {
         var x: CGFloat = 0
         return song.notes.indices.map { index in
             if index > 0, song.notes[index].bar != song.notes[index - 1].bar { x += bead * 0.5 }
@@ -24,12 +24,21 @@ struct ScoreStrip: View {
         }
     }
 
+    private func shift(_ places: [Place], in width: CGFloat) -> CGFloat { min(28, width * 0.34 - places[current].x) }
+
+    func shown(_ places: [Place], in width: CGFloat) -> Range<Int> {
+        let left = -shift(places, in: width)
+        let spare = bead * 4
+        let first = places.firstIndex { $0.x + $0.width > left - spare } ?? 0
+        let last = places.lastIndex { $0.x < left + width + spare } ?? first
+        return first..<last + 1
+    }
+
     var body: some View {
         let places = places
         GeometryReader { proxy in
-            let anchor = proxy.size.width * 0.34
             ZStack(alignment: .topLeading) {
-                ForEach(song.notes.indices, id: \.self) { index in
+                ForEach(shown(places, in: proxy.size.width), id: \.self) { index in
                     note(index, width: places[index].width).offset(x: places[index].x)
                     if index > 0, song.notes[index].bar != song.notes[index - 1].bar {
                         Capsule().fill(Color.ivory.opacity(0.35))
@@ -38,7 +47,7 @@ struct ScoreStrip: View {
                     }
                 }
             }
-            .offset(x: min(28, anchor - places[current].x))
+            .offset(x: shift(places, in: proxy.size.width))
             .animation(reduceMotion ? nil : .easeOut(duration: 0.22), value: current)
         }
         .frame(height: chordHeight + bead * 1.32)

@@ -199,6 +199,27 @@ final class PlayingTests: XCTestCase {
     }
 
     @MainActor
+    func testAScoreDrawsEveryNoteOnTheScreenAndNotTheWholeSong() throws {
+        let bars = "[C] 1 1_ 5. 0 | [G] 2' - - - 3_ 3_ 4 | "
+        let song = try SongParser.parse("strum: 2\n" + String(repeating: bars, count: 150))
+        XCTAssertGreaterThan(song.notes.count, 1_000)
+        for width in [744.0, 1133, 1376] {
+            for current in song.notes.indices {
+                let strip = ScoreStrip(song: song, current: current, naming: .numbers, showsChords: true, bead: 88)
+                let places = strip.places
+                let shown = strip.shown(places, in: width)
+                XCTAssertTrue(shown.contains(current))
+                XCTAssertLessThan(shown.count, 60)
+                let left = places[current].x - width * 0.34
+                for index in song.notes.indices where !shown.contains(index) {
+                    let isOff = places[index].x + places[index].width < left || places[index].x > left + width
+                    XCTAssertTrue(isOff, "note \(index) is missing at \(current)")
+                }
+            }
+        }
+    }
+
+    @MainActor
     func testChoosingALanguageChangesWordsAndSongTitlesAtOnce() throws {
         let before = Language.current
         let saved = UserDefaults.standard.object(forKey: "AppleLanguages")

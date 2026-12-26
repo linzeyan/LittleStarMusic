@@ -48,6 +48,7 @@ extension SongError.Reason {
 enum SongParser {
     private static let closing: Set<Character> = ["]", "】", "］"]
     static let bpmRange = 40.0...200.0
+    private static let beatRange = 0.0625...8.0
 
     private static func split(_ text: String) -> (header: [String: Substring], body: String.Index) {
         var header: [String: Substring] = [:]
@@ -134,6 +135,7 @@ enum SongParser {
         let beatsPerStrum: Int
         var notes: [SongNote] = []
         var chords: [ChordChange] = []
+        var kinds: Set<Chord> = []
         var beat = 0.0
         var bar = 0
         var barHasNotes = false
@@ -163,7 +165,8 @@ enum SongParser {
                 guard !notes.isEmpty || chords.isEmpty else { throw fail(.unknownSymbol(String(token))) }
                 if chords.isEmpty, !notes.isEmpty { throw fail(.chordTooLate) }
                 chords.append(ChordChange(chord: chord, start: beat))
-                if Set(chords.map(\.chord)).count > Song.maxChords { throw fail(.tooManyChords) }
+                kinds.insert(chord)
+                if kinds.count > Song.maxChords { throw fail(.tooManyChords) }
             default:
                 let note = try note(token, fail: fail)
                 notes.append(note)
@@ -192,6 +195,7 @@ enum SongParser {
                 default: throw fail(.unknownSymbol(String(token)))
                 }
             }
+            guard SongParser.beatRange.contains(beats) else { throw fail(.unknownSymbol(String(token))) }
             guard digit > 0 else { return SongNote(midi: nil, start: beat, beats: beats, bar: bar) }
             let midi = Pitch.midi(degree: digit, octave: octave, accidental: accidental)
             guard (Song.lowest...Song.highest).contains(midi) else { throw fail(.outOfRange(String(token))) }

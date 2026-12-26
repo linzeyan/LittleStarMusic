@@ -14,7 +14,7 @@ STORE_SIM   ?= iPad Pro 13-inch (M5)
 SIM_OS      ?= 27.0
 -include docs/local.mk
 DESTINATION := platform=iOS Simulator,name=$(SIMULATOR),OS=$(SIM_OS)
-SOURCES     := LittleStarMusic LittleStarMusicTests LittleStarMusicUITests
+SOURCES     := LittleStarMusic LittleStarMusicTests LittleStarMusicUITests StressTests StressUITests
 ICON        := LittleStarMusic/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 ARCHIVE     := $(OUT)/$(SCHEME).xcarchive
 XCODEBUILD  := xcodebuild -quiet -project $(PROJECT) -scheme $(SCHEME) -derivedDataPath $(OUT)

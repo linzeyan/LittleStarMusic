@@ -57,7 +57,7 @@ struct GrownUpsView: View {
         }
         .navigationViewStyle(.stack)
         .fullScreenCover(item: $editing) {
-            SongEditor(draft: $0, library: library, sound: app.sound, naming: app.naming)
+            SongEditor(draft: $0, app: app)
         }
         .alert(
             tr("要刪除「\(deleting?.song.displayTitle ?? "")」嗎？"),
@@ -131,11 +131,8 @@ struct Draft: Identifiable {
 
 struct SongEditor: View {
     @State var draft: Draft
-    let library: SongLibrary
-    let sound: SoundEngine
-    let naming: NoteNaming
+    let app: AppModel
     @Environment(\.dismiss) private var dismiss
-    @State private var preview: PlayModel?
     @State private var problem: String?
 
     private var result: Result<Song, SongError> {
@@ -190,14 +187,15 @@ struct SongEditor: View {
                 ToolbarItem(placement: .cancellationAction) { Button(tr("取消")) { dismiss() } }
                 ToolbarItem(placement: .confirmationAction) {
                     HStack(spacing: 20) {
-                        Button(tr("聽聽看")) { listen(result) }.disabled(!isValid)
+                        Button(tr("聽聽看")) { if case .success(let song) = result { app.listen(to: song) } }
+                            .disabled(!isValid)
                         Button(tr("儲存"), action: save).disabled(!isValid || !hasTitle).accessibilityIdentifier("save")
                     }
                 }
             }
         }
         .navigationViewStyle(.stack)
-        .onDisappear { preview?.stop() }
+        .onDisappear { app.stopListening() }
         .alert(tr("沒有存起來"), isPresented: Binding(get: { problem != nil }, set: { if !$0 { problem = nil } })) {
         } message: {
             Text(problem ?? "")
@@ -228,7 +226,7 @@ struct SongEditor: View {
     private func verdict(_ result: Result<Song, SongError>) -> some View {
         switch result {
         case .success(let song):
-            ScoreStrip(song: song, current: 0, naming: naming, showsChords: song.hasGuitar, bead: 40)
+            ScoreStrip(song: song, current: 0, naming: app.naming, showsChords: song.hasGuitar, bead: 40)
                 .padding(.vertical, 6)
                 .background(RoundedRectangle(cornerRadius: 14).fill(Color.dusk))
             if !song.hasGuitar {
@@ -241,17 +239,9 @@ struct SongEditor: View {
         }
     }
 
-    private func listen(_ result: Result<Song, SongError>) {
-        preview?.stop()
-        guard case .success(let song) = result else { return }
-        let play = PlayModel(song: song, instrument: .keyboard, voice: .piano, sound: sound)
-        play.toggleDemo()
-        preview = play
-    }
-
     private func save() {
         do {
-            try library.save(draft.text, id: draft.songID)
+            try app.library.save(draft.text, id: draft.songID)
             dismiss()
         } catch {
             problem = error.localizedDescription

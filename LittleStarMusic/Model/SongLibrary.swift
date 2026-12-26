@@ -37,7 +37,7 @@ final class SongLibrary: ObservableObject {
 
     func delete(_ id: String) throws {
         try FileManager.default.removeItem(at: url(id))
-        reload()
+        mine.removeAll { $0.id == id }
     }
 
     private func url(_ id: String) -> URL { folder.appendingPathComponent(id + ".txt") }

@@ -217,9 +217,17 @@ struct ArtPicture: View {
 
     static func exists(_ name: String) -> Bool { names.contains(name) }
 
+    private static var loaded: [String: UIImage] = [:]
+
+    private static func picture(_ name: String) -> UIImage? {
+        if let picture = loaded[name] { return picture }
+        let path = folder?.appendingPathComponent(name + ".png").path
+        loaded[name] = path.flatMap(UIImage.init(contentsOfFile:))
+        return loaded[name]
+    }
+
     var body: some View {
-        if let path = Self.folder?.appendingPathComponent(name + ".png").path, let image = UIImage(contentsOfFile: path)
-        {
+        if let image = Self.picture(name) {
             Image(uiImage: image).resizable().scaledToFit().accessibilityHidden(true)
         } else {
             Star().fill(Color.star).overlay(Star().stroke(Color.ink, lineWidth: 3)).padding(8)

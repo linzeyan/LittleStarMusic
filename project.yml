@@ -68,6 +68,32 @@ targets:
     dependencies:
       - target: LittleStarMusic
 
+  StressTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [StressTests]
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LittleStarMusic
+
+  StressUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources: [StressUITests]
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "2"
+        GENERATE_INFOPLIST_FILE: YES
+    dependencies:
+      - target: LittleStarMusic
+
 schemes:
   LittleStarMusic:
     build:
@@ -75,3 +101,11 @@ schemes:
         LittleStarMusic: all
     test:
       targets: [LittleStarMusicTests, LittleStarMusicUITests]
+  StressUITests:
+    build:
+      targets:
+        LittleStarMusic: [test]
+        StressTests: [test]
+        StressUITests: [test]
+    test:
+      targets: [StressTests, StressUITests]

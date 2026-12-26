@@ -76,6 +76,10 @@ final class Mixer: @unchecked Sendable {
 
     func makeNode(rate: Double) -> AVAudioSourceNode {
         self.rate = rate
+        locked {
+            pending.removeAll(keepingCapacity: true)
+            for index in slots.indices { slots[index].active = false }
+        }
         let format = AVAudioFormat(standardFormatWithSampleRate: rate, channels: 1)!
         return AVAudioSourceNode(format: format) { [unowned self] _, _, count, buffers in
             let list = UnsafeMutableAudioBufferListPointer(buffers)

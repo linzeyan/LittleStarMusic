@@ -101,4 +101,13 @@ final class SongParserTests: XCTestCase {
         try library.delete(saved.id)
         XCTAssertTrue(SongLibrary(folder: folder).mine.isEmpty)
     }
+
+    func testFB20261226d_ANoteWithARowOfDotsIsNamedInsteadOfLastingForever() throws {
+        for text in ["[C] 1" + String(repeating: ".", count: 40), "[C] 1 5" + String(repeating: "_", count: 40)] {
+            XCTAssertThrowsError(try SongParser.parse(text)) { error in
+                guard case .unknownSymbol = (error as? SongError)?.reason else { return XCTFail("\(error)") }
+            }
+        }
+        XCTAssertEqual(try SongParser.parse("1. 5_ 5__ 6_. 1..").notes.map(\.beats), [1.5, 0.5, 0.25, 0.75, 2.25])
+    }
 }

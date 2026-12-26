@@ -138,4 +138,54 @@ final class SoundTests: XCTestCase {
         let out = render(mixer, seconds: 0.4)[2400...]
         XCTAssertGreaterThan(strength(of: 84, in: out, rate: mixer.rate), 1)
     }
+
+    func testFB20261226b_KeysPressedWhileTheSoundWasInterruptedStaySilentAfterwards() throws {
+        let bank = try SampleBank.load(.piano)
+        let mixer = Mixer()
+        for note in 1...30 { start(mixer, bank, 60, id: UInt64(note)) }
+        _ = mixer.makeNode(rate: 48_000)
+        XCTAssertEqual(level(render(mixer, seconds: 0.2)[...]), 0)
+        start(mixer, bank, 60, id: 31)
+        XCTAssertGreaterThan(level(render(mixer, seconds: 0.2)[...]), 0.01)
+    }
+
+    @MainActor
+    func testFB20261226a_AnOrganNoteEndsWhenItsKeyIsLiftedAfterAnotherSoundWasChosen() async throws {
+        let sound = SoundEngine()
+        await sound.load()
+        let play = PlayModel(song: nil, instrument: .keyboard, voice: .smallOrgan, sound: sound)
+        play.press(60)
+        XCTAssertGreaterThan(level(render(sound.mixer, seconds: 0.3)[...]), 0.01)
+        play.voice = .xylophone
+        play.lift(60)
+        XCTAssertEqual(level(render(sound.mixer, seconds: 1).suffix(4_800)), 0)
+    }
+
+    @MainActor
+    func testFB20261226a_AnOrganNoteOfTheDemoEndsAfterAnotherSoundWasChosen() async throws {
+        let sound = SoundEngine()
+        await sound.load()
+        let song = try SongParser.parse("bpm: 200\n1 - 0 0 0 0")
+        let play = PlayModel(song: song, instrument: .keyboard, voice: .pipeOrgan, sound: sound)
+        play.toggleDemo()
+        while play.demoKeys.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+        XCTAssertGreaterThan(level(render(sound.mixer, seconds: 0.3)[...]), 0.01)
+        play.voice = .glockenspiel
+        while !play.demoKeys.isEmpty { try await Task.sleep(nanoseconds: 20_000_000) }
+        XCTAssertEqual(level(render(sound.mixer, seconds: 1).suffix(4_800)), 0)
+        play.stop()
+    }
+
+    @MainActor
+    func testFB20261226c_ASongBeingWrittenStopsPlayingWhenTheAppIsLeft() throws {
+        let app = AppModel()
+        app.listen(to: try SongParser.parse("bpm: 200\n1 2 3 4 5 6 7 1 2 3 4 5 6 7"))
+        while app.sound.lastID == 0 { RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.02)) }
+        app.pause()
+        let played = app.sound.lastID
+        Thread.sleep(forTimeInterval: 1.5)
+        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.3))
+        XCTAssertEqual(app.sound.lastID, played, "the notes missed while the app was away came all at once")
+        app.stopListening()
+    }
 }

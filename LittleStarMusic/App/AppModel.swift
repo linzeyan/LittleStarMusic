@@ -19,6 +19,7 @@ final class AppModel: ObservableObject {
     }
     let sound = SoundEngine()
     let library = SongLibrary()
+    private var listening: PlayModel?
     private var voices: [Instrument: Voice] = [.keyboard: .piano, .guitar: .classicalGuitar]
 
     init() {
@@ -49,12 +50,24 @@ final class AppModel: ObservableObject {
         play?.preview()
     }
 
+    func listen(to song: Song) {
+        stopListening()
+        listening = PlayModel(song: song, instrument: .keyboard, voice: .piano, sound: sound)
+        listening?.toggleDemo()
+    }
+
+    func stopListening() {
+        listening?.stop()
+        listening = nil
+    }
+
     func back() {
         play?.stop()
         screen = screen == .play ? .shelf : .home
     }
 
     func pause() {
+        stopListening()
         play?.pause()
         sound.stopAll()
     }

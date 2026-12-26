@@ -18,7 +18,7 @@ final class PlayModel: ObservableObject {
     @Published private(set) var autoStrums = 0
 
     private let sound: SoundEngine
-    private var held: [Midi: SoundEngine.NoteID] = [:]
+    private var held: [Midi: SoundEngine.Note] = [:]
     private var demo: Task<Void, Never>?
     private var hint: Task<Void, Never>?
 
@@ -39,7 +39,7 @@ final class PlayModel: ObservableObject {
     var litStroke: Stroke? { isCelebrating ? nil : guide?.nextStroke }
 
     func press(_ midi: Midi) {
-        if let old = held[midi] { sound.lift(old, voice: voice) }
+        if let old = held[midi] { sound.lift(old) }
         held[midi] = sound.play(midi, voice: voice)
         guard !isDemo, !isCelebrating, guide?.press(midi) == true else { return }
         moved()
@@ -47,7 +47,7 @@ final class PlayModel: ObservableObject {
 
     func lift(_ midi: Midi) {
         guard let note = held.removeValue(forKey: midi) else { return }
-        sound.lift(note, voice: voice)
+        sound.lift(note)
     }
 
     func pluck(string: Int, velocity: Float, counts: Bool) -> Bool {
@@ -67,10 +67,9 @@ final class PlayModel: ObservableObject {
             strumAlone(velocity: 0.8)
         } else {
             let note = sound.play(Pitch.middleC, voice: voice)
-            let voice = voice
             Task {
                 try? await Task.sleep(nanoseconds: 500_000_000)
-                sound.lift(note, voice: voice)
+                sound.lift(note)
             }
         }
     }
@@ -97,7 +96,7 @@ final class PlayModel: ObservableObject {
         isDemo = false
         isHinting = false
         demoKeys = []
-        for note in held.values { sound.lift(note, voice: voice) }
+        for note in held.values { sound.lift(note) }
         held = [:]
     }
 
@@ -169,10 +168,10 @@ final class PlayModel: ObservableObject {
             for note in song.notes {
                 guard let midi = note.midi else { continue }
                 guard await wait(until: note.start) else { return }
-                let id = sound.play(midi, voice: voice)
+                let sounding = sound.play(midi, voice: voice)
                 demoKeys = [midi]
                 let running = await wait(until: note.end - min(0.15, note.beats * 0.2))
-                sound.lift(id, voice: voice)
+                sound.lift(sounding)
                 demoKeys = []
                 guard running else { return }
                 guide?.advance()
